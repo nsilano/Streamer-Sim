@@ -9,6 +9,9 @@ Builds 16 and 17 were the same code.
 
 ## Unreleased (feature branch `claude/stream-empire-ios-setup-7nzt9v`)
 
+### Much cheaper renewals
+- Renewing a license now costs about a quarter of what you paid per year (it was 80%), instead of re-buying it at today's audience prices. A popularity jump adds at most 50 points on top, famous titles add a little more, and longer terms are cheaper per year (5 years is 20% off). Renewing a big library no longer costs hundreds of millions, and the auto-renew styles accept far more renewals.
+
 ## Build 26 (TestFlight, 2026-11-16) - 7c1ce3f
 ### Map declutter
 - The map no longer piles markers and names on top of each other. Markers appear only for countries big enough to hold one at the current zoom (plus anything live, launching or selected), names show only where they fit, and you can zoom in twice as far (16x) to separate tiny neighbours like the Balkans or the Caribbean. Tapping now picks the country outline you touched, falling back to the nearest marker only for very small countries.

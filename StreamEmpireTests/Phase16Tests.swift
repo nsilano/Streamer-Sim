@@ -29,6 +29,16 @@ final class Phase16Tests: XCTestCase {
         XCTAssertGreaterThan(renew, 0)
     }
 
+    func testRenewalsCostAFractionOfWhatYouPaid() {
+        var s = newState()
+        s.catalog = [owned(left: 10)]
+        let perYearPaid = s.catalog[0].paidPrice / Double(s.catalog[0].license!.years)
+        let twoYears = s.renewalPrice(s.catalog[0], years: 2)
+        XCTAssertLessThanOrEqual(twoYears, perYearPaid * 2 * 0.3, "renewing is about a quarter of the original price per year")
+        let fiveYears = s.renewalPrice(s.catalog[0], years: 5)
+        XCTAssertLessThan(fiveYears / 5, twoYears / 2, "longer terms are cheaper per year")
+    }
+
     func testPopularityJumpAndFameRaiseTheRenewalPrice() {
         var s = newState()
         s.catalog = [owned(id: 1, left: 10), owned(id: 2, left: 10, popularity: 90), owned(id: 3, left: 10, sought: true)]

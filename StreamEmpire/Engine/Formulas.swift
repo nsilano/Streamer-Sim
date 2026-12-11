@@ -43,11 +43,13 @@ enum Formulas {
     /// A license can be renewed once it has this many weeks (or fewer) left.
     static let renewalWindowWeeks = 26
 
-    /// Price to extend a license. Renewals start 20% below what you paid per year, creep up as the title's
-    /// popularity has risen since you signed, and famous titles never get the discount.
+    /// Price to extend a license. An incumbent keeps its rights for a quarter of what you paid per year, creeping up
+    /// (to at most +50 points) as the title's popularity has risen since you signed, and famous titles cost a bit
+    /// more. Longer terms are cheaper per year. Renewing is far cheaper than buying a library again.
+    static let renewalBaseShare = 0.25
     static func renewalPrice(perYearPaid: Double, years: Int, popularityGain: Int, sought: Bool) -> Double {
-        let factor = 0.8 + Double(max(0, popularityGain)) / 50.0 + (sought ? 0.3 : 0)
-        let multiYear = 1.0 - 0.03 * Double(max(0, years - 1))
+        let factor = renewalBaseShare + min(0.5, Double(max(0, popularityGain)) / 100.0) + (sought ? 0.2 : 0)
+        let multiYear = 1.0 - 0.05 * Double(max(0, years - 1))
         return perYearPaid * Double(years) * factor * multiYear
     }
 
