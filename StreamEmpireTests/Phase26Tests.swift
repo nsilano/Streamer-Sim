@@ -81,8 +81,8 @@ final class Phase26Tests: XCTestCase {
     func testOnlyAbsurdRenewalsReachYou() {
         var s = newState()
         s.renewalMode = .standard
-        var hot = owned(id: 2, left: 13)
-        hot.popularity = 100            // popularity jumped 40 points since you signed: renewal is far pricier
+        // Renewals are cheap now, so only a deal worth over 5% of your cash is absurd enough to reach you.
+        var hot = owned(id: 2, left: 13, paid: 1_000_000_000)
         hot.weeksRemaining = 5
         s.catalog = [owned(id: 1, left: 5), hot]
         XCTAssertNil(s.renewalBlock(s.catalog[0]))
